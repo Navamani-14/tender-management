@@ -28,7 +28,7 @@ public class LoginService implements UserDetailsService {
         }
 
         List<GrantedAuthority> authorities = new ArrayList<>();
-        authorities.add(new SimpleGrantedAuthority(user.getRole().getRolename()));
+        authorities.add(new SimpleGrantedAuthority("ROLE_" +user.getRole().getRolename()));
 
         return org.springframework.security.core.userdetails.User
                 .withUsername(user.getEmail())

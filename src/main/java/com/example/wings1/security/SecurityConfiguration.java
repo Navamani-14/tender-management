@@ -55,10 +55,12 @@ public class SecurityConfiguration {
             	    .requestMatchers("/login", "/signup").permitAll()
             	    .requestMatchers("/h2-console/**").permitAll()              // H2 console
             	    .requestMatchers("/v3/api-docs/**", "/swagger-ui/**", "/swagger-ui.html").permitAll()  // Swagger
+            	   /*
             	    .requestMatchers("/bidding/add").hasRole("BIDDER")
             	    .requestMatchers("/bidding/update/**").hasRole("APPROVER")
             	    .requestMatchers("/bidding/list").hasAnyRole("BIDDER","APPROVER")
             	    .requestMatchers("/bidding/delete/**").authenticated()
+            	    */
             	    .anyRequest().authenticated()
             	);
 

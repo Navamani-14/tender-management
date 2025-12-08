@@ -27,7 +27,7 @@ public class BiddingService {
 
 
     private boolean hasRole(Authentication auth, String role) {
-        return auth.getAuthorities().stream().map(GrantedAuthority::getAuthority).anyMatch(r -> r.equals(role));
+        return auth.getAuthorities().stream().map(GrantedAuthority::getAuthority).anyMatch(r -> r.equals("ROLE_" +role));
     }
 
     public ResponseEntity<Object> postBidding(BiddingRequestDTO biddingModel, Authentication auth) {
